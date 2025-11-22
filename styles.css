@@ -1,0 +1,244 @@
+/* Temel değişkenler — şifa / hacamat teması */
+:root{
+  --bg: #f7f3ef;
+  --card: #ffffff;
+  --muted: #7b6b60;
+  --accent: #b33a2f; /* sıcak kırmızı/kahverengi ton */
+  --accent-2: #7eb27e; /* sakinleştirici yeşil vurgusu */
+  --shadow: 0 8px 24px rgba(26,20,15,0.08);
+  --radius: 14px;
+  --glass: rgba(255,255,255,0.7);
+  --hero-img: url("images/healing.jpg");   /* büyük arka plan (şifa, bitkiler vb.) */
+  --cupping-img: url("images/cupping.jpg"); /* küçük dekoratif görsel (hacamat/uygulama) */
+}
+
+/* Global */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(126,178,126,0.06), transparent 15%),
+    radial-gradient(1000px 400px at 90% 90%, rgba(179,58,47,0.04), transparent 10%),
+    var(--bg);
+  color:#2a2a2a;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.55;
+  padding-bottom:80px; /* whatsapp butonu için boşluk */
+}
+
+/* Konteyner ve düzen */
+.container{max-width:1100px;margin:28px auto;padding:24px}
+.header-note{color:var(--muted);font-size:0.95rem}
+
+/* Header / hero */
+header{padding:40px 0 10px}
+header{
+  position:relative;
+  /* katmanlı arka plan: hafif doku + fotoğraf + yumuşak beyaz örtü */
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.86), rgba(247,243,239,0.65)),
+    radial-gradient(800px 300px at 10% 20%, rgba(126,178,126,0.06), transparent 20%),
+    var(--hero-img);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.hero{
+  display:flex;
+  gap:28px;
+  align-items:center;
+  justify-content:space-between;
+}
+.hero-left{flex:1;min-width:240px}
+.hero-right{width:180px;height:150px;display:flex;align-items:center;justify-content:center}
+.hero-right{
+  width:200px;
+  height:140px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  background-image: var(--cupping-img);
+  background-size:contain;
+  background-repeat:no-repeat;
+  background-position:center;
+  box-shadow: 0 10px 28px rgba(46,34,28,0.06);
+  transform: translateY(0);
+}
+header h1, .hero h1{font-family:"Merriweather", serif;margin:0;font-size:36px;color:var(--accent)}
+header .tagline{margin:8px 0;color:var(--muted);font-weight:600}
+.hero-lead{margin:12px 0;color:var(--muted);max-width:60%}
+
+/* Kart stili */
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), var(--card));
+  border-radius:var(--radius);
+  padding:22px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(46,34,28,0.04);
+}
+
+/* Grid düzen: hizmetler + ss */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+
+/* Hizmet listesi */
+.services{list-style:none;margin:0;padding:0;color:var(--muted)}
+.services li{padding:8px 0;border-bottom:1px dashed rgba(0,0,0,0.04)}
+.services li:last-child{border-bottom:0}
+
+/* Başlıklar */
+h2{font-family:"Merriweather", serif;color:var(--accent);margin-top:0;margin-bottom:10px}
+/* küçük metinler */
+.small{color:var(--muted);font-size:0.9rem}
+
+/* Link ve butonlar */
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.btn{
+  display:inline-block;padding:10px 18px;border-radius:999px;font-weight:700;letter-spacing:0.2px;
+  transition:transform .14s ease, box-shadow .14s ease;
+  text-decoration:none;color:white;
+}
+.btn-primary{background:linear-gradient(180deg,var(--accent), #8c2b25);box-shadow:0 8px 20px rgba(179,58,47,0.12)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(179,58,47,0.16)}
+
+/* WhatsApp hızlı iletişim */
+.whatsapp-btn{
+  position:fixed;right:20px;bottom:20px;z-index:60;
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(180deg,#25d366,#1aa65b);color:#fff;
+  padding:14px 16px;border-radius:999px;font-weight:800;box-shadow:0 14px 36px rgba(37,211,102,0.18);
+  text-decoration:none;font-size:15px;
+  transform:translateY(0);transition:transform .18s cubic-bezier(.2,.9,.3,1),box-shadow .18s;
+}
+.whatsapp-btn:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(37,211,102,0.2)}
+/* hafif pulse animasyonu */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.16) }
+  70% { box-shadow: 0 0 0 12px rgba(37,211,102,0.02) }
+  100% { box-shadow: 0 0 0 0 rgba(37,211,102,0) }
+}
+.whatsapp-btn::after{
+  content:"";position:absolute;right:14px;bottom:14px;width:10px;height:10px;border-radius:50%;
+  background:rgba(255,255,255,0.14);mix-blend-mode:screen;animation:pulse 2.8s infinite;
+}
+
+/* dekoratif "şifa" rozet */
+.badge{
+  background: linear-gradient(135deg,var(--accent-2), rgba(126,178,126,0.2));
+  color:#fff;padding:10px 16px;border-radius:18px;font-weight:700;
+  box-shadow:0 8px 20px rgba(126,178,126,0.12);font-size:1.05rem;
+}
+
+/* Mobil üst bar ve açılır menü */
+.mobile-bar{
+  display:none;
+  position:fixed;top:0;left:0;right:0;height:52px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));
+  border-bottom:1px solid rgba(0,0,0,0.04);z-index:80;
+  display:flex;align-items:center;justify-content:space-between;padding:0 14px;
+}
+.menu-btn{background:transparent;border:0;font-size:22px;padding:8px;cursor:pointer}
+.tel-btn{color:var(--accent);font-weight:700;text-decoration:none}
+
+/* Mobil açılır navigasyon */
+.mobile-nav{
+  position:fixed;top:52px;left:0;right:0;background:var(--card);
+  box-shadow:0 12px 30px rgba(0,0,0,0.06);
+  transform:translateY(-12px);opacity:0;pointer-events:none;
+  transition:opacity .18s, transform .2s;display:flex;flex-direction:column;
+  gap:8px;padding:12px 16px;z-index:79;border-bottom-left-radius:10px;border-bottom-right-radius:10px;
+}
+.mobile-nav.open{transform:translateY(0);opacity:1;pointer-events:auto}
+.mobile-nav a{padding:10px 8px;border-radius:8px;color:var(--muted);text-decoration:none}
+.mobile-nav a:hover{background:rgba(0,0,0,0.03);color:var(--accent)}
+
+/* İçeriğin mobil bar kadar aşağıda başlaması için sınıf */
+body.has-mobilebar{padding-top:64px}
+
+/* Footer */
+.site-footer{
+  margin-top:34px;padding:28px 0;
+  background:linear-gradient(180deg, rgba(240,237,233,0.6), var(--bg));
+  border-top:1px solid rgba(0,0,0,0.04);
+}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;align-items:start;padding-bottom:6px}
+.footer-bottom{border-top:1px solid rgba(0,0,0,0.04);padding-top:12px;display:flex;justify-content:space-between;align-items:center}
+.site-footer h3, .site-footer h4{margin:0 0 8px 0;color:var(--accent)}
+
+/* Responsive */
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .hero{flex-direction:column;align-items:flex-start}
+  .hero-lead{max-width:100%}
+  .hero-right{width:120px;height:120px;margin-top:8px}
+  .container{padding:18px}
+  .mobile-bar{display:flex}
+  .container.hero{padding-top:12px}
+  body{padding-bottom:120px}
+  .footer-grid{grid-template-columns:1fr;gap:12px}
+  .site-footer{padding:18px 0}
+  h1{font-size:28px}
+  .hero-lead{max-width:100%}
+  .container{padding:14px}
+}
+
+/* Yüzen dekoratif şekiller ve hero overlap */
+.float-shape{
+  position:absolute;border-radius:50%;opacity:0.95;filter:blur(10px);z-index:2;
+  transform-origin:center;mix-blend-mode:soft-light;
+}
+.shape-1{
+  width:140px;height:140px;left:6%;top:6%;
+  background:linear-gradient(135deg, rgba(126,178,126,0.18), rgba(126,178,126,0.04));
+  animation: float 6s ease-in-out infinite;
+}
+.shape-2{
+  width:100px;height:100px;right:8%;top:18%;
+  background:linear-gradient(135deg, rgba(179,58,47,0.14), rgba(179,58,47,0.03));
+  animation: float 7.2s ease-in-out infinite;
+}
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg) }
+  50% { transform: translateY(-12px) rotate(6deg) }
+  100% { transform: translateY(0) rotate(0deg) }
+}
+
+/* Hero SVG örtüsü */
+.hero-wave{position:absolute;left:0;right:0;bottom:-1px;height:64px;z-index:3;pointer-events:none}
+
+/* Görsel galeri */
+.visual-feast .gallery-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px;
+}
+.img-card{position:relative;overflow:hidden;border-radius:12px;box-shadow:0 10px 30px rgba(20,15,10,0.06)}
+.img-card img{width:100%;height:220px;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.img-card figcaption{
+  position:absolute;left:12px;bottom:12px;background:linear-gradient(180deg, rgba(0,0,0,0.36), rgba(0,0,0,0.18));
+  color:#fff;padding:8px 12px;border-radius:10px;font-weight:700;font-size:0.95rem;backdrop-filter: blur(4px);
+  transform:translateY(6px);opacity:0;transition:all .32s ease;
+}
+.img-card:hover img{transform:scale(1.08)}
+.img-card:hover figcaption{transform:translateY(0);opacity:1}
+
+/* Reveal animasyonu (scroll) */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+.reveal.in-view{opacity:1;transform:translateY(0)}
+
+/* Responsive galeri */
+@media (max-width:1100px){
+  .visual-feast .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .img-card img{height:180px}
+}
+@media (max-width:600px){
+  .visual-feast .gallery-grid{grid-template-columns:1fr;gap:12px}
+  .img-card img{height:260px}
+  .shape-1,.shape-2{display:none} /* mobilde şekiller kapanır */
+}
+/* Hafif parallax efektini destekle (sade) */
+header{background-attachment:fixed}
+@media (max-width:900px){ header{background-attachment:scroll} }
+/* ...existing code... */

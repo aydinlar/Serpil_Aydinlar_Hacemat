@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serpil Aydınlar - Hacamat Merkezi</title>
+
+<!-- Yeni: Google Fonts ve harici stil -->
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;700&family=Nunito:wght@300;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<!-- Mobil üst bar ve açılır menü -->
+<div class="mobile-bar" aria-hidden="false">
+  <button class="menu-btn" aria-label="Menü">☰</button>
+  <a class="tel-btn" href="tel:+905055450919">0 505 545 09 19</a>
+</div>
+
+<nav class="mobile-nav" aria-hidden="true">
+  <a href="#hizmetler">Hizmetler</a>
+  <a href="#hacamat-nedir">Hacamat Nedir</a>
+  <a href="#iletisim">İletişim</a>
+</nav>
+
+<header>
+  <div class="container hero">
+    <div class="hero-left">
+      <h1>Serpil Aydınlar</h1>
+      <p class="tagline">Hacamat Merkezi — Güvenli, Hijyenik ve Şifalı Uygulamalar</p>
+      <p class="hero-lead">Doğal iyileşme ve rahatlama için geleneksel uygulamalar, modern hijyen standartlarıyla buluşuyor.</p>
+      <a href="#iletisim" class="btn btn-primary">Randevu Al</a>
+    </div>
+
+    <div class="hero-right" aria-hidden="true">
+      <div class="badge">sağlık</div>
+    </div>
+
+    <!-- Dekoratif yüzen şekiller -->
+    <div class="float-shape shape-1" aria-hidden="true"></div>
+    <div class="float-shape shape-2" aria-hidden="true"></div>
+
+    <!-- Hafif SVG örtü / dalga -->
+    <svg class="hero-wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,40 C150,80 350,0 600,30 C850,60 1050,20 1200,40 L1200 120 L0 120 Z" fill="rgba(255,255,255,0.85)"></path>
+    </svg>
+
+  </div>
+</header>
+
+
+<section id="hacamat-nedir" class="container card">
+  <h2>Hacamat Nedir?</h2>
+  <p>Hacamat, vücuttaki toksinlerin atılmasına yardımcı olan geleneksel bir tedavi yöntemidir. Steril ve güvenli ortamda, deneyimli uygulayıcılar tarafından uygulanmaktadır.</p>
+</section>
+
+<section id="hizmetler" class="container grid">
+  <div class="card">
+    <h2></h2>
+    <ul class="services">
+      <li><strong>Kupa Terapisi</strong> — Kas gevşetme ve dolaşım desteği</li>
+      <li><strong>Kuru & Yaş Hacamat</strong> — Kişiye özel seanslar</li>
+      <li><strong>Sırt/Boyun/Bel Seansları</strong> — Hedeflenmiş rahatlama</li>
+      <li><strong>Yüz masajı</strong> — Buccal</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Sık Sorulan Sorular</h2>
+    <p>Hacamat acıtır mı? Seans süresi ne kadardır? Kaç seans gerekir? Herkes için uygun mudur? Yan etkisi var mı?</p>
+    <p>Hepsinin cevabı için bizlere ulaşın</p>
+  </div>
+</section>
+
+<section id="sss" class="container card">
+  <!-- gerekiyorsa daha detaylı FAQ eklenebilir -->
+</section>
+
+<section id="iletisim" class="container contact card">
+  <h2>İletişim</h2>
+  <p>Telefon: <a href="tel:+905055450919">0 505 545 09 19</a></p>
+  <p>WhatsApp: <a href="https://wa.me/905055450919" target="_blank" rel="noopener">Randevu için tıklayınız</a></p>
+  <p class="small">Adres ve randevu bilgileri için lütfen arayın veya WhatsApp üzerinden iletişime geçin.</p>
+</section>
+
+<a href="https://wa.me/905055450919" class="whatsapp-btn" target="_blank" rel="noopener">WhatsApp</a>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h3>Serpil Aydınlar</h3>
+      <p class="small">Geleneksel hacamat hizmetleri — güvenli ve hijyenik uygulamalar.</p>
+    </div>
+    <div>
+      <h4>İletişim</h4>
+      <p><a href="tel:+905055450919">0 505 545 09 19</a></p>
+      <p><a href="https://wa.me/905055450919" target="_blank" rel="noopener">WhatsApp</a></p>
+    </div>
+    <div>
+      <h4>Çalışma Saatleri</h4>
+      <p class="small">Hafta içi: 09:00 — 18:00<br>Cumartesi: 09:00 — 14:00</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span class="small">© 2025 Serpil Aydınlar. Tüm hakları saklıdır.</span>
+  </div>
+</footer>
+
+<script>
+  // Basit mobil menü kontrolü
+  const menuBtn = document.querySelector('.menu-btn');
+  const mobileNav = document.querySelector('.mobile-nav');
+  function updateMobileBar() {
+    if (window.innerWidth <= 900) document.body.classList.add('has-mobilebar');
+    else document.body.classList.remove('has-mobilebar');
+  }
+  updateMobileBar();
+  window.addEventListener('resize', updateMobileBar);
+
+  menuBtn?.addEventListener('click', ()=> {
+    const isOpen = mobileNav.classList.toggle('open');
+    mobileNav.setAttribute('aria-hidden', String(!isOpen));
+  });
+  mobileNav?.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=> {
+    mobileNav.classList.remove('open');
+    mobileNav.setAttribute('aria-hidden','true');
+  }));
+
+  // Reveal on scroll (basit): .reveal elemanına in-view sınıfı ekler
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=> {
+    entries.forEach(e=>{
+      if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  reveals.forEach(r=>io.observe(r));
+</script>
+
+</body>
+</html>
